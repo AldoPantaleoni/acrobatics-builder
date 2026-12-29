@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#242629"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acrobatics Studio"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/icon-180.png"><title>Acrobatics Studio · Coach Card</title>
+<style>
+:root{color-scheme:light;--bg:#e7e8ea;--ink:#242629;--muted:#535960;--line:#bcc0c5;--field:#f4f4f3;--accent:#2463a6;--sel:#d5e0ec;--on:#fff;--warn:#794316;--danger:#8f2d31;--error-bg:#f1e4e3;font:15px/1.5 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root.dark{color-scheme:dark;--bg:#242629;--ink:#f0f0ee;--muted:#b3b7bd;--line:#51555b;--field:#303438;--accent:#90c3fa;--sel:#26394d;--on:#142638;--warn:#f2c789;--danger:#f3a09b;--error-bg:#33292a}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1440px;padding:24px clamp(16px,4vw,60px);background:var(--bg);color:var(--ink)}header,.bar,.row,nav,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:18px}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-.05em}h2{font-size:24px;letter-spacing:-.03em}h3{font-size:17px}.kicker,small,.dd{font:12px/1.4 ui-monospace,Menlo,monospace}.kicker{text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.dd{color:var(--accent);font-size:16px;white-space:nowrap}.total{font-size:23px;margin-left:auto}
+.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:32px;margin-top:24px}aside{border-right:1px solid var(--line);padding-right:16px}nav{display:grid;gap:4px;margin:12px 0 24px}button,input,textarea,select{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;max-width:100%}button{cursor:pointer;font-size:13px;font-weight:650}button:hover{border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}nav button{text-align:left;padding:11px;background:transparent;border-color:transparent}.active{background:var(--sel);color:var(--accent);border-left:3px solid var(--accent)}.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}label{display:grid;gap:4px;font-size:13px;color:var(--muted)}label :is(select,input,textarea){color:var(--ink);min-width:0;width:100%}textarea{resize:vertical;min-height:60px}.bar{justify-content:space-between;padding-bottom:16px}.box{padding:16px 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin:12px 0}.row{padding:10px 0;border-top:1px solid var(--line)}.row button:first-child{flex:1;text-align:left}.warning{color:var(--warn);font-size:13px;margin:8px 0}.hint{color:var(--muted);padding:10px 0}.seq{margin:18px 0}.slot{padding:12px;border:1px solid var(--line);margin-top:-1px}.slot[open]{background:var(--field)}summary{cursor:pointer;font-weight:600}summary .dd{float:right}dialog{border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--bg);width:min(500px,92vw)}dialog::backdrop{background:#0007}dialog .tools{margin-top:16px}#printSheet{display:none}
+.card-search{width:min(320px,100%);margin:0 0 20px}.card-category{margin:20px 0 28px}.card-category>h3{font-size:20px;padding:0 0 8px;border-bottom:1px solid var(--ink)}.card-routine{padding:14px 0}.card-routine>.bar{border-bottom:1px solid var(--line)}.card-routine h4{margin:0;font-size:15px}.card-folder{margin:12px 0 0 12px}.card-folder>summary{padding:8px 0;color:var(--accent)}.folder-tools{display:inline-flex;gap:6px;margin-left:12px}.folder-tools button{padding:4px 8px}.folder-form{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin:10px 0}.folder-form label{flex:1;min-width:180px}.card-entry{gap:14px}.card-entry>button{flex:1;text-align:left}.card-entry small{color:var(--muted)}.card-entry .card-status{min-width:90px}.card-entry .dd{font-size:13px}.card-entry .card-date{min-width:112px;text-align:right}.card-view-meta{max-width:650px}
+.category-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 24px}.category-choices button{padding:14px;text-align:center}.workspace-path{border-top:1px solid var(--line);padding:16px 0}.path-heading{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:0;padding:5px 0;font-size:18px}.path-heading span:last-child{margin-left:auto;color:var(--accent)}.path-body{padding:12px 0 4px 24px}.path-actions{margin:12px 0}.competition-item{border-top:1px solid var(--line);padding:10px 0}.competition-item .path-heading{font-size:15px}.card-entry-block{border-top:1px solid var(--line)}.card-entry-block .row{border:0}.card-expanded{padding:16px;border:1px solid var(--line);background:var(--field);margin:0 0 12px}.card-entry .card-kind{font-size:12px;min-width:130px}.path-name{max-width:420px}.path-empty{padding:8px 0;color:var(--muted)}
+.danger{color:var(--danger);border-color:var(--danger)}
+.card-entry-block.has-error{border:1px solid var(--danger);border-left:4px solid var(--danger);background:var(--error-bg);margin:8px 0}.card-entry-block.has-error .card-entry{padding:10px}.card-entry-block.has-error .card-entry>button{color:var(--danger);border-color:var(--danger);background:var(--error-bg)}.card-entry-block.has-error .card-status,.card-entry-block.has-error .dd,.card-entry-block.has-error .error-note{color:var(--danger)}.card-entry-block.has-error .card-expanded{border-color:var(--danger);background:var(--error-bg)}
+.data-note{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--muted);font-size:13px}.data-note strong{color:var(--ink)}#backupStatus:not(:empty){display:block;margin-top:6px;color:var(--accent)}[hidden]{display:none!important}button{touch-action:manipulation}
+@media(max-width:980px){.layout{grid-template-columns:160px minmax(0,1fr);gap:20px}.card-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.card-entry>button{grid-column:1/-1;width:100%}.card-entry .card-date{min-width:0;text-align:left}}
+@media(max-width:720px){body{padding:16px}.layout{grid-template-columns:1fr;gap:18px}aside{border-right:0;border-bottom:1px solid var(--line);padding:0}nav{display:flex;margin:8px 0}button,select{min-height:44px}.total{font-size:18px}}
+@media(max-width:520px){.category-choices{grid-template-columns:1fr}.path-body{padding-left:12px}.card-entry .card-kind,.card-entry .card-date{min-width:0}}
+@media(pointer:coarse){button,select,input{min-height:44px}input,select,textarea{font-size:16px}summary{min-height:44px;display:block;padding-top:8px}}
+@media print{body{background:white;color:black;padding:0}body>*{display:none!important}body.printing #printSheet{display:block!important}td,th{padding:8px;border-bottom:1px solid #bbb;text-align:left}table{width:100%;border-collapse:collapse}}
+</style>
+<header><div><div class="kicker">Artistic Swimming</div><h1>Acrobatics Studio</h1></div><div class="tools"><button id="exportBackup" type="button">Esporta backup</button><button id="importBackup" type="button">Importa backup</button><button id="theme" type="button"></button></div></header>
+<div class="data-note"><strong>Dati su questo dispositivo.</strong> Movimenti e coach card restano nel browser, senza account né sincronizzazione. Esporta un backup per trasferirli o conservarne una copia.<span id="backupStatus" role="status" aria-live="polite"></span></div>
+<input id="backupFile" type="file" accept=".json,application/json" aria-label="Seleziona un file di backup JSON" hidden>
+<div class="layout"><aside><div class="kicker">Archivio movimenti</div><nav id="nav" aria-label="Gruppi e coach card"></nav></aside><main id="main"></main></div>
+<dialog id="picker"><form method="dialog"><h3>Importa dall’archivio</h3><div id="choices"></div><div class="tools"><button value="cancel">Annulla</button><button value="import" class="primary" id="confirmImport">Importa copia</button></div></form></dialog><div id="printSheet"></div>
+<script>
+const DB={"ACRO-A":{"construction":[{"code":"Sq","value":1.2},{"code":"2SupH","value":1.1},{"code":"Feet","value":1},{"code":"2Sup","value":1},{"code":"Hand","value":0.95},{"code":"Shou","value":0.9},{"code":"Thr","value":0.6}],"direction":[{"code":"Up","value":0.05},{"code":"Rev","value":0.4},{"code":"Side","value":0.2},{"code":"Back","value":0.1},{"code":"Forw","value":0.05}],"position":[{"code":"tk","value":0.125},{"code":"2tk","value":0.0625},{"code":"pk","value":0.2},{"code":"2pk","value":0.1},{"code":"kt","value":0.05},{"code":"2kt","value":0.025},{"code":"ln","value":0.1},{"code":"2ln","value":0.05},{"code":"sp","value":0.25},{"code":"2sp","value":0.125},{"code":"Ja","value":0.175},{"code":"2Ja","value":0.087},{"code":"rg","value":0.3},{"code":"2rg","value":0.15}],"rotation":[{"code":"s2t1fo","value":2.2},{"code":"s2t1o","value":2.1},{"code":"s3","value":2},{"code":"s2t0.5fo","value":1.85},{"code":"s2fo","value":1.8},{"code":"s2t0.5o","value":1.75},{"code":"s2o","value":1.7},{"code":"s2t1","value":1.6},{"code":"ss1t3","value":1.5},{"code":"s1.5t0.5fo","value":1.4},{"code":"s2.5f","value":1.3},{"code":"ss1t2.5","value":1.25},{"code":"s1.5t0.5o","value":1.2},{"code":"s1.5fo","value":1.2},{"code":"s2t0.5f","value":1.3},{"code":"ss1t2","value":1.1},{"code":"s2.5","value":1.1},{"code":"s2t0.5","value":1.2},{"code":"f2","value":1},{"code":"s1.5o","value":1},{"code":"s2f","value":0.9},{"code":"ss1t1.5","value":0.9},{"code":"s2","value":0.9},{"code":"S1.5t0.5f","value":0.775},{"code":"s1.5t1.5","value":0.775},{"code":"ss1t1f","value":0.75},{"code":"s1.5t1","value":0.7},{"code":"ss1t0.5f","value":0.7},{"code":"s1.5t0.5","value":0.675},{"code":"s1.5f","value":0.65},{"code":"ss1t1","value":0.625},{"code":"ss1f","value":0.6},{"code":"f1.5","value":0.6},{"code":"s1t1f","value":0.6},{"code":"ss1t0.5","value":0.6},{"code":"s1t0.5f","value":0.55},{"code":"s1t1.5","value":0.55},{"code":"ss1","value":0.5},{"code":"s1t1","value":0.5},{"code":"h0.5s1.5","value":0.45},{"code":"s1t0.5","value":0.45},{"code":"s1.5","value":0.4},{"code":"s1f","value":0.4},{"code":"f1","value":0.4},{"code":"hs1","value":0.4},{"code":"h0.5s1","value":0.35},{"code":"t3","value":0.3},{"code":"s1","value":0.3},{"code":"t2.5","value":0.25},{"code":"dt2","value":0.25},{"code":"t2","value":0.2},{"code":"ct1","value":0.175},{"code":"ht1","value":0.175},{"code":"dt1.5","value":0.15},{"code":"ct0.5","value":0.15},{"code":"ht0.5","value":0.15},{"code":"hd","value":0.125},{"code":"t1.5","value":0.1},{"code":"dt0.5","value":0.1},{"code":"dt1","value":0.1},{"code":"c","value":0.1},{"code":"h","value":0.1},{"code":"d","value":0.075},{"code":"t1","value":0.05},{"code":"t0.5","value":0.025}],"bonus":[{"code":"Dbl","value":0.2},{"code":"Pos3","value":0.05},{"code":"Grip","value":0.1},{"code":"Conn","value":0.1},{"code":"Catch","value":0.15},{"code":"Split","value":0.2},{"code":"Hula","value":0.35},{"code":"Retsq","value":0.8},{"code":"RetPa","value":0.6},{"code":"Feet","value":0.075},{"code":"Ret1Pa","value":1.1},{"code":"RetF","value":1}]},"ACRO-B":{"construction":[{"code":"St","value":1},{"code":"StH","value":1.1},{"code":"2SupU","value":1.15},{"code":"2SupD","value":1.4},{"code":"2SupM","value":1.25},{"code":"2SupD2F","value":1.55},{"code":"L","value":0.7},{"code":"L2F+","value":0.8},{"code":"ST>","value":1.025},{"code":"LH","value":1.1},{"code":"LH2F","value":1.2}],"connection":[{"code":"1P1P","value":1.3},{"code":"1PH","value":1.4},{"code":"1F1P","value":1.25},{"code":"1F1F","value":1.1},{"code":"1P1F","value":1.05},{"code":"1PPx","value":1},{"code":"H1F/","value":0.95},{"code":"PH/","value":0.85},{"code":"PP","value":0.8},{"code":"2pH","value":0.775},{"code":"HT+","value":0.75},{"code":"FP","value":0.7},{"code":"PP2","value":0.65},{"code":"FF","value":0.6},{"code":"1FH+1FP","value":0.55},{"code":"SiSb","value":0.5},{"code":"PF","value":0.45},{"code":"LIH","value":0.45},{"code":"ShF","value":0.4},{"code":"E","value":0.375},{"code":"AP","value":0.35},{"code":"Ch","value":0.3},{"code":"FF/","value":0.275},{"code":"Tow","value":0.25},{"code":"SiF","value":0.2},{"code":"LayF","value":0.175},{"code":"Bp","value":0.15},{"code":"Le","value":0.15},{"code":"F15","value":0.125},{"code":"Sis","value":0.1},{"code":"Tw","value":0.1},{"code":"Li","value":0.075},{"code":"S+","value":0.05},{"code":"FS","value":0.025},{"code":"1FH/","value":0.75},{"code":"1PH/+H1P/","value":0.725},{"code":"1FH/+S1P/","value":0.6},{"code":"F1S","value":0.125},{"code":"1PH/ + H1P/","value":0.725},{"code":"1FH/+ S1P/","value":0.6}],"position":[{"code":"he","value":0.125},{"code":"2he","value":0.062},{"code":"vs","value":0.3},{"code":"2vs","value":0.1},{"code":"gl","value":0.4},{"code":"2gl","value":0.2},{"code":"ba","value":0.15},{"code":"2ba","value":0.075},{"code":"sa","value":0.325},{"code":"2sa","value":0.162},{"code":"ne","value":0.425},{"code":"2ne","value":0.212},{"code":"ey","value":0.5},{"code":"2ey","value":0.25},{"code":"sd","value":0.05},{"code":"2sd","value":0.025},{"code":"mo","value":0.075},{"code":"2mo","value":0.037},{"code":"pc","value":0.1},{"code":"2pc","value":0.05},{"code":"ct","value":0.025},{"code":"2ct","value":0.012},{"code":"sh","value":0.125},{"code":"2sh","value":0.0625},{"code":"spl","value":0.28},{"code":"2spl","value":0.14},{"code":"hp","value":0.45},{"code":"2hp","value":0.225},{"code":"sc","value":0.1},{"code":"2sc","value":0.05},{"code":"co","value":0.15},{"code":"2co","value":0.075},{"code":"fl","value":0.225},{"code":"2fl","value":0.112},{"code":"so","value":0.275},{"code":"2so","value":0.137},{"code":"tu","value":0.375},{"code":"2tu","value":0.187},{"code":"pi","value":0.6},{"code":"2pi","value":0.3},{"code":"bb","value":0.15},{"code":"2bb","value":0.075},{"code":"bo","value":0.2},{"code":"2bo","value":0.1},{"code":"frf","value":0.275},{"code":"2frf","value":0.137},{"code":"wi","value":0.25},{"code":"2wi","value":0.125},{"code":"ow","value":0.3},{"code":"2ow","value":0.175},{"code":"ma","value":0.35},{"code":"2ma","value":0.175},{"code":"br","value":0.325},{"code":"2br","value":0.162},{"code":"dr","value":0.8},{"code":"2dr","value":0.4},{"code":"sn","value":0.475},{"code":"2sn","value":0.238},{"code":"qu","value":0.7},{"code":"2qu","value":0.35}],"baseRotation":[{"code":"r0.5","value":0.1},{"code":"r1","value":0.2},{"code":"r1.5","value":0.3},{"code":"r0.5/","value":0.05},{"code":"r1/","value":0.1},{"code":"r1.5/","value":0.15},{"code":"r0.5+","value":0.125},{"code":"r1+","value":0.225},{"code":"r1.5+","value":0.325},{"code":"r2+","value":0.425},{"code":"r0.5!","value":0.15},{"code":"r1!","value":0.25},{"code":"r1.5!","value":0.35},{"code":"r2!","value":0.45},{"code":"r/L","value":0.4},{"code":"r0.5L","value":0.5},{"code":"r1L","value":0.8},{"code":"r1.5L+","value":1}],"bonus":[{"code":"Double","value":0.2},{"code":"Pos3","value":0.05},{"code":"Twirl","value":0.1},{"code":"RotF","value":0.2},{"code":"Hold","value":0.5},{"code":"SdUp","value":0.1},{"code":"Moon","value":0.25},{"code":"Wave","value":0.1},{"code":"Mov","value":0.7},{"code":"Mov!","value":0.2},{"code":"Bloom","value":0.9},{"code":"ChangeL","value":0.35},{"code":"Spiral","value":0.3},{"code":"Switch","value":0.3}]},"ACRO-C":{"construction":[{"code":"Thr^Lh","value":1.575},{"code":"Thr>sq","value":1.375},{"code":"Thr>StH>1F","value":1.3},{"code":"Thr+Thr","value":1.25},{"code":"Thr^2F","value":1.225},{"code":"Thr>St2","value":1.225},{"code":"Thr>StH","value":1.2},{"code":"Sn","value":1.175},{"code":"Thr>St","value":1.125},{"code":"Thr>L","value":1.075},{"code":"Thr>head>","value":1.075},{"code":"2Sup+","value":1.075},{"code":"Thr>FF","value":1},{"code":"Thr>F","value":0.875},{"code":"Thr>hand","value":0.8},{"code":"L+spot","value":0.775},{"code":"Thr>Pair","value":0.675}],"direction":[{"code":"Up","value":0.05},{"code":"Forw","value":0.05},{"code":"Back","value":0.1},{"code":"Side","value":0.2},{"code":"Rev","value":0.4},{"code":"Bln","value":0.2}],"baseRotation":[{"code":"Cr0.5","value":0.2},{"code":"Cr1","value":0.3},{"code":"Cr1.5","value":0.4},{"code":"Cr0.5!","value":0.3},{"code":"Cr1!","value":0.4},{"code":"Cr1.5!","value":0.5},{"code":"Cr0.5L","value":0.4},{"code":"CP0.5","value":0.4},{"code":"2F0.5","value":0.25},{"code":"2F1","value":0.35},{"code":"2F1.5","value":0.45}],"bonus":[{"code":"Dbl","value":0.3},{"code":"Jump","value":0.275},{"code":"Jump>","value":0.225},{"code":"Pos3","value":0.05},{"code":"Slip","value":0.175},{"code":"Bey","value":0.1},{"code":"Run","value":0.2},{"code":"BRun","value":0.4},{"code":"Cx","value":0.2},{"code":"twirl","value":0.075},{"code":"C-roll","value":0.15},{"code":"Turn","value":0.25},{"code":"On1Foot","value":0.4},{"code":"Ju","value":0.15},{"code":"1P>H","value":1.1},{"code":"H>1P","value":0.9},{"code":"1F>1F+","value":1},{"code":"2F>2F","value":0.5},{"code":"1F>1F","value":0.7},{"code":"1F>1P","value":0.6},{"code":"1P>1P","value":0.375}],"rotation":[{"code":"Cs1t2o","value":1.05},{"code":"Cs1t1.5o","value":0.9},{"code":"Cs1t1o","value":0.75},{"code":"Css1t2","value":0.7},{"code":"Cs1t2","value":0.6},{"code":"Css1t1.5","value":0.6},{"code":"Cs1.5o","value":0.55},{"code":"Cf1.5","value":0.55},{"code":"Ct3","value":0.5},{"code":"Cs1t1.5","value":0.5},{"code":"Css1t1","value":0.5},{"code":"Cs1.5","value":0.45},{"code":"Ct2.5","value":0.4},{"code":"Cs1t1","value":0.4},{"code":"Css1t0.5","value":0.4},{"code":"Css1","value":0.35},{"code":"Cf1","value":0.35},{"code":"Ct2","value":0.3},{"code":"Cdt1.5","value":0.3},{"code":"Cs1t0.5","value":0.3},{"code":"Cs1","value":0.25},{"code":"Ct1.5","value":0.2},{"code":"Cdt1","value":0.2},{"code":"Cct1","value":0.2},{"code":"Cht1","value":0.2},{"code":"Chs0.5","value":0.2},{"code":"Cdt0.5","value":0.15},{"code":"Cct0.5","value":0.15},{"code":"Cht0.5","value":0.15},{"code":"Ct1","value":0.1},{"code":"Cd","value":0.1},{"code":"Cc","value":0.1},{"code":"Ch","value":0.1},{"code":"Ct0.5","value":0.05},{"code":"Cs1t2.5o","value":1.25},{"code":"cs1.5t0.5o","value":0.95},{"code":"Cs2t0.5","value":0.8},{"code":"cs2","value":0.55},{"code":"Cs2","value":0.55},{"code":"Cs1.5t0.5o","value":0.95}]},"ACRO-P":{"construction":[{"code":"P","value":1},{"code":"Box","value":1.1},{"code":"Knees","value":1.05},{"code":"B","value":1.2},{"code":"DB","value":1.3},{"code":"Chariot","value":1.15},{"code":"2S","value":1.25},{"code":"Flower","value":1},{"code":"Hand","value":0.8},{"code":"Weasel","value":1.5},{"code":"4L","value":1.45},{"code":"Split","value":1.25}],"connection":[{"code":"ShiSHi+","value":0.7},{"code":">2P2P","value":0.6},{"code":"2pBb","value":0.55},{"code":"DBB","value":0.5},{"code":"3pbA","value":0.45},{"code":"2b/","value":0.45},{"code":"HP+L","value":0.425},{"code":"1FA","value":0.4},{"code":"3pS","value":0.4},{"code":"ShF+P","value":0.4},{"code":">F1P","value":0.4},{"code":"SP+L","value":0.375},{"code":"SiF+Pb","value":0.35},{"code":"3pK","value":0.3},{"code":"L/SiF+P","value":0.3},{"code":"BA","value":0.3},{"code":"2pA/","value":0.275},{"code":"SP+K","value":0.25},{"code":"FA+PF","value":0.25},{"code":"SF+TP","value":0.25},{"code":"F2A","value":0.2},{"code":"Fab","value":0.2},{"code":"2pk","value":0.2},{"code":"3pA","value":0.15},{"code":"SiA","value":0.1},{"code":"HA","value":0.1},{"code":"4p","value":0.1},{"code":"3PS+","value":0.4},{"code":"3pS+","value":0.4}],"baseRotation":[{"code":"Pr","value":0.2},{"code":"Pr0.5","value":0.3},{"code":"Pr1","value":0.5},{"code":"Pr1.5","value":0.7},{"code":"Ph","value":0.1},{"code":"P0.5h","value":0.2},{"code":"P1h","value":0.3},{"code":"P1.5h","value":0.5},{"code":"P2h","value":0.7},{"code":"P2S","value":0.3},{"code":"P2Sr0.5","value":0.4},{"code":"P2Sr1","value":0.6},{"code":"PDB","value":0.35},{"code":"PDB0.5","value":0.45},{"code":"PDB1","value":0.7},{"code":"PDB1.5","value":0.95}],"bonus":[{"code":"Dbl","value":0.3},{"code":"Pos3","value":0.05},{"code":"UP","value":1},{"code":"Porp","value":0.15},{"code":"Spich","value":0.5},{"code":"Trav","value":0.2},{"code":"Stand","value":0.1},{"code":"Diva","value":0.3},{"code":"Proll","value":0.125},{"code":"Box","value":0.175},{"code":"Spider","value":0.225},{"code":"Climb","value":0.1},{"code":"Arch","value":0.4},{"code":"Kozak","value":0.6},{"code":"Dive","value":0.05},{"code":"Chariot","value":0.1},{"code":"Ps1","value":0.1},{"code":"Ps1t0.5","value":0.15},{"code":"Ps1o","value":0.3},{"code":"Ps1t0,5o","value":0.4},{"code":"Ps1t1","value":0.35},{"code":"Pf1","value":0.15},{"code":"Pf1o","value":0.325},{"code":"Mov","value":0.25},{"code":"Mov1","value":0.15},{"code":"Mov1+t","value":0.275},{"code":"Fall","value":0.05},{"code":"Fturn","value":0.15},{"code":"ps1t1o","value":0.45},{"code":"Ps1t0.5o","value":0.4},{"code":"ps1o!","value":0.35},{"code":"Mov1+t1","value":0.325},{"code":"ps1.5!","value":0.3},{"code":"Lotus","value":0.3},{"code":"Mov!","value":0.2},{"code":"Ps1!","value":0.15},{"code":"Mov","value":0.7},{"code":"Ps1t1o","value":0.45},{"code":"Ps1!o","value":0.35},{"code":"Ps1.5!","value":0.3}]}};
+const LEGACY_CATALOG_CODES={
+ 'ACRO-B':{connection:['1PH/+H1P/','1FH/+S1P/']},
+ 'ACRO-C':{rotation:['cs2','cs1.5t0.5o']},
+ 'ACRO-P':{connection:['3PS+'],bonus:['ps1t1o','ps1.5!']}
+};
+const CAPS=Object.freeze({'Youth':Object.freeze({A:2.7,B:2.8,C:2.8,P:3.0}),'U12 (12U)':Object.freeze({A:2.5,B:2.6,C:2.6,P:2.8})});
+const SCHEMA={A:[['Construction','construction'],['Direction','direction'],['P1 · Position','position'],['P2 · Position','position'],['Plane & rotation','rotation'],['Bonus 1','bonus'],['Bonus 2','bonus']],B:[['Construction','construction'],['Grip / connection','connection'],['P1 · Position','position'],['P2 · Position','position'],['Base rotation','baseRotation'],['Bonus','bonus'],['Bonus 2','bonus']],C:[['Construction','construction'],['Direction','direction'],['P1 · Position','position'],['P2 · Position','position'],['Base rotation','baseRotation'],['Plane & rotation','rotation'],['Bonus','bonus'],['Bonus 2','bonus']],P:[['Construction','construction'],['Grip / connection','connection'],['P1 · Position','position'],['P2 · Position','position'],['Base rotation','baseRotation'],['Bonus','bonus'],['Bonus 2','bonus']]};
+const B_ROTATIONS=[{code:'r0.5/',value:.05,grips:['FS']},{code:'r1/',value:.10,grips:['FS']},{code:'r1.5/',value:.15,grips:['FS']},{code:'r0.5',value:.10,grips:['FP','SiSb','Bp','E','AP','SiS','F15','F1S','Tw','1F1P','S+','PP','1F1F']},{code:'r1',value:.20,grips:['FP','SiSb','Bp','E','AP','SiS','F15','F1S','Tw','1F1P','S+','PP','1F1F']},{code:'r1.5',value:.30,grips:['FP','SiSb','Bp','E','AP','SiS','F15','F1S','Tw','1F1P','S+','PP','1F1F']},{code:'r0.5+',value:.125,grips:['F15','F1S','1F1P','1F1F','FP']},{code:'r1+',value:.225,grips:['F15','F1S','1F1P','1F1F','FP']},{code:'r1.5+',value:.325,grips:['F15','F1S','1F1P','1F1F','FP']},{code:'r2+',value:.425,grips:['F15','F1S','1F1P','1F1F','FP']},{code:'r0.5!',value:.15,grips:['1P1P','1P1F','1PPx','PF','PH/','PP2','2PH','1PH','PP','FF','FF/','ShF','LayF','SiF','1F1F','H1F/','HT+','S+']},{code:'r1!',value:.25,grips:['1P1P','1P1F','1PPx','PF','PH/','PP2','2PH','1PH','PP','FF','FF/','ShF','LayF','SiF','1F1F','H1F/','HT+','S+']},{code:'r1.5!',value:.35,grips:['1P1P','1P1F','1PPx','PF','PH/','PP2','2PH','1PH','PP','FF','FF/','ShF','LayF','SiF','1F1F','H1F/','HT+','S+']},{code:'r2!',value:.45,grips:['1P1P','1P1F','1PPx','PF','PH/','PP2','2PH','1PH','PP','FF','FF/','ShF','LayF','SiF','1F1F','H1F/','HT+','S+']},{code:'r0.5L',value:.50,grips:['LiH','Li']},{code:'r1L',value:.80,grips:['LiH','Li']},{code:'r1.5L+',value:1.0,grips:['LiH','Li']}];
+function fields(g){return SCHEMA[g]||[]}
+function optionsFor(el,idx){
+ const f=fields(el.group)[idx];if(!f)return[];
+ if(el.group==='B'&&f[1]==='baseRotation')return B_ROTATIONS;
+ let a=DB['ACRO-'+el.group]?.[f[1]]||[];
+ if(f[1]==='position'){
+  const sources={A:['ACRO-A'],B:['ACRO-B'],C:['ACRO-A','ACRO-B'],P:['ACRO-B']}[el.group]||[];
+  const merged=new Map();
+  for(const source of sources)for(const item of DB[source]?.position||[])if(!merged.has(item.code))merged.set(item.code,item);
+  a=[...merged.values()];
+  const n=fields(el.group).slice(0,idx+1).filter(x=>x[1]==='position').length;
+  a=a.filter(x=>n===1?!x.code.startsWith('2'):x.code.startsWith('2'));
+ }
+ const legacy=LEGACY_CATALOG_CODES['ACRO-'+el.group]?.[f[1]]||[];
+ return a.filter(x=>!legacy.includes(x.code)||x.code===el.values[idx]);
+}
+function compatibleBRotations(grip){if(!grip)return[];return B_ROTATIONS.filter(x=>x.grips.some(g=>g.toLowerCase()===grip.toLowerCase())).map(x=>x.code)}
+const P_CONNECTION_RULES={'p':['F2A','SiA','1FA','3pA','HA','>F1P','2pA/','4p','3pbA','BA','>2P2P'],'box':['4p','3pA','SiA','F2A','HA'],'knees':['2pK','3pbA','3pK','SP+K','F2A','SiA','3pA','>F1P','>2P2P','BA','1FA'],'b':['2pBb','>F1P','L/Sif+P','SiF+Pb','SP+L','FA+PF','F2A','SiA','HP+L','FAb','3pA','1FA','HA','3pS'],'db':['L/Sif+P','ShF+P','SiF+Pb','SP+L','FA+PF','3pK','F2A','SiA','>F1P','ShiShi+','SF+TP','HP+L','3pA','1FA','4p','DBB'],'chariot':['2pA/','4p','3pbA','3pA','FAb','F2A','SiA','1FA','BA'],'2s':['2b/','2pBb','FA+PF','3pbA','HA','3pA','F2A','SiA','1FA','SP+K','3pS','3pS+','3PS+','ShF+P','L/Sif+P','2pA/','BA'],'flower':['2pA/','3pbA','HA','3pA','F2A','SiA','1FA','BA'],'hand':['2pA/','3pbA','HA','1FA','3pA','F2A','SiA','BA']};
+function allowedPConnections(construction){const list=P_CONNECTION_RULES[String(construction||'').toLowerCase()];return list?list.map(x=>x.toLowerCase()):null}
+function compatiblePConnection(construction,connection){const allowed=allowedPConnections(construction);return !allowed||allowed.includes(String(connection||'').toLowerCase())}
+const P_ROTATION_RULES={'pr':['p','box','knees','b','chariot'],'pr0.5':['p','box','knees','b','chariot'],'pr1':['p','box','knees','b','chariot'],'pr1.5':['p','box','knees','b','chariot'],'ph':['hand'],'p0.5h':['hand'],'p1h':['hand'],'p1.5h':['hand'],'p2h':['hand'],'p2s':['2s','flower'],'p2sr0.5':['2s','flower'],'p2sr1':['2s','flower'],'pdb':['db'],'pdb0.5':['db'],'pdb1':['db'],'pdb1.5':['db']};
+function compatiblePRotation(construction,rotation){return (P_ROTATION_RULES[String(rotation||'').toLowerCase()]||[]).includes(String(construction||'').toLowerCase())}
+const C_ROTATION_RULES={'cr0.5':['thr>st','thr>st2'],'cr1':['thr>st','thr>st2'],'cr1.5':['thr>st','thr>st2'],'cr0.5!':['thr>sth','thr>sth>1f','thr>st','thr>st2'],'cr1!':['thr>sth','thr>sth>1f','thr>st','thr>st2'],'cr1.5!':['thr>sth','thr>sth>1f','thr>st','thr>st2'],'cr0.5l':['thr^lh'],'cp0.5':['thr>f','thr>ff','thr>hand'],'2f0.5':['thr^2f'],'2f1':['thr^2f'],'2f1.5':['thr^2f']};
+function compatibleCRotation(construction,rotation){return (C_ROTATION_RULES[String(rotation||'').toLowerCase()]||[]).includes(String(construction||'').toLowerCase())}
+function score(el){return 0.5+fields(el.group).reduce((n,_,i)=>n+(optionsFor(el,i).find(x=>x.code===el.values[i])?.value||0),0)}
+function samePosition(a,b){return !!a&&!!b&&a.replace(/^2/,'')===b.replace(/^2/,'')}
+function hasThirdPositionBonus(el){return [el.values[5],el.values[6]].some(x=>/^pos3$/i.test(x||''))}
+function duplicateAlerts(r){const found=[],els=r.items.map((e,i)=>({e,index:i+1})).filter(x=>x.e.type==='acro');for(let i=0;i<els.length;i++){const e=els[i].e,p1=e.values[2],p2=e.values[3];if(samePosition(p1,p2))found.push({n:els[i].index,m:els[i].index,reason:'Group '+e.group+': P1 '+p1+' and P2 '+p2+' identify the same position ('+p1.replace(/^2/,'').toUpperCase()+'). The same position cannot be used for both positions in one element.'})}for(let i=0;i<els.length;i++)for(let j=i+1;j<els.length;j++){const a=els[i].e,b=els[j].e;if(a.group!==b.group)continue;const n=els[i].index,m=els[j].index;const add=reason=>found.push({n,m,reason});if(a.group==='A'){if(!hasThirdPositionBonus(a)&&!hasThirdPositionBonus(b)){const ap=[['P1',a.values[2]],['P2',a.values[3]]],bp=[['P1',b.values[2]],['P2',b.values[3]]];for(const [al,av] of ap)for(const [bl,bv] of bp)if(samePosition(av,bv))add('Group A: position '+av.replace(/^2/,'').toUpperCase()+' repeated. Already declared in Element '+n+' ('+al+': '+av+'); repeated in Element '+m+' ('+bl+': '+bv+').')}}else if(a.group==='B'){if(a.values[0]&&a.values[0]===b.values[0])add('Group B: construction '+a.values[0]+' already declared in Element '+n+' e repeated in Element '+m+'.');if(a.values[1]&&a.values[1]===b.values[1])add('Group B: grip '+a.values[1]+' already declared in Element '+n+' and repeated in Element '+m+'.')}else if(a.group==='C'){if(a.values[0]&&a.values[0]===b.values[0])add('Group C: construction '+a.values[0]+' already declared in Element '+n+' e repeated in Element '+m+'.')}else if(a.group==='P'){if(a.values[0]&&a.values[0]===b.values[0])add('Group P: construction '+a.values[0]+' already declared in Element '+n+' e repeated in Element '+m+'.');if(a.values[1]&&a.values[1]===b.values[1])add('Group P: grip '+a.values[1]+' already declared in Element '+n+' and repeated in Element '+m+'.');if(!hasThirdPositionBonus(a)&&!hasThirdPositionBonus(b)){const ap=[['P1',a.values[2]],['P2',a.values[3]]],bp=[['P1',b.values[2]],['P2',b.values[3]]];for(const [al,av] of ap)for(const [bl,bv] of bp)if(samePosition(av,bv))add('Group P: position '+av.replace(/^2/,'').toUpperCase()+' repeated. Already declared in Element '+n+' ('+al+': '+av+'); repeated in Element '+m+' ('+bl+': '+bv+').')}const ab=[a.values[5],a.values[6]].filter(Boolean),bb=[b.values[5],b.values[6]].filter(Boolean);for(const bonus of ab)if(bb.includes(bonus))add('Group P: bonus '+bonus+' already declared in Element '+n+' and repeated in Element '+m+'.')}}return found}
+function incomplete(el){return [0,1,2].filter(i=>!el.values[i]).map(i=>fields(el.group)[i]?.[0]).filter(Boolean)}
+const groups=['A','B','P','C'];
+const groupNames={A:'Airborne',B:'Balance',P:'Platform',C:'Combined'};
+const formats={Junior:{'Acrobatic Routine':7,'Team Free':3},Senior:{'Acrobatic Routine':7,'Team Free':3},Youth:{'Acrobatic Routine':5,'Team Free':3},U12:{'Team Free':3,'Free Combination':3}};
+const categoryBuckets=['Junior/Senior','Youth','U12'];
+const bucketOf=category=>category==='Junior'||category==='Senior'?'Junior/Senior':category;
+const key='swimming-acrobatics-studio-v1';
+const el=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const cloneMove=m=>JSON.parse(JSON.stringify(m));
+const hasOwn=(object,property)=>Object.prototype.hasOwnProperty.call(object,property);
+const move=g=>({id:uid(),type:'acro',group:g,name:'',description:'',values:{}});
+let data={format:key,movements:[],cards:[],competitions:[],teamNames:{}},page='A',selected='',category='Junior',selectedBucket='',creatingCardFor='',creatingCompetition=false,openPaths=new Set(),importSlot=-1,loadFailed=false;
+function allowed(m,i,code){
+ const f=fields(m.group)[i][1];
+ if(m.group==='B'&&f==='baseRotation')return compatibleBRotations(m.values[1]).includes(code);
+ if(m.group==='P'&&f==='connection')return compatiblePConnection(m.values[0],code);
+ if(m.group==='P'&&f==='baseRotation')return compatiblePRotation(m.values[0],code);
+ if(m.group==='C'&&f==='baseRotation')return compatibleCRotation(m.values[0],code);
+ return true;
+}
+function validMove(m){
+ return m&&m.type==='acro'&&groups.includes(m.group)&&typeof m.id==='string'&&typeof m.name==='string'&&typeof m.description==='string'&&m.values&&typeof m.values==='object'&&Object.entries(m.values).every(([i,c])=>fields(m.group)[i]&&optionsFor(m,+i).some(o=>o.code===c));
+}
+function readProject(raw){
+ const p=JSON.parse(raw);
+ if(p?.format!==key||!Array.isArray(p.movements)||!p.movements.every(validMove)||!Array.isArray(p.cards)||!p.cards.every(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&hasOwn(formats,c.category)&&hasOwn(formats[c.category],c.kind)&&Array.isArray(c.items)&&c.items.length===formats[c.category][c.kind]&&c.items.every(m=>m===null||validMove(m)))||!Array.isArray(p.folders??[])||!(p.folders??[]).every(f=>f&&typeof f.id==='string'&&typeof f.name==='string'&&hasOwn(formats,f.category)&&hasOwn(formats[f.category],f.kind))||!Array.isArray(p.competitions??[])||!(p.competitions??[]).every(c=>c&&typeof c.id==='string'&&typeof c.name==='string'&&categoryBuckets.includes(c.bucket)))throw Error('Formato progetto non valido.');
+ const competitions=[...(p.competitions??[])];
+ for(const folder of p.folders??[]){
+  if(competitions.some(comp=>comp.legacyFolderId===folder.id))continue;
+  const bucket=bucketOf(folder.category);
+  let name=folder.name,n=2;
+  while(competitions.some(comp=>comp.bucket===bucket&&comp.name.toLocaleLowerCase()===name.toLocaleLowerCase()))name=folder.name+' '+n++;
+  competitions.push({id:uid(),bucket,name,legacyFolderId:folder.id});
+ }
+ const cards=p.cards.map(c=>{
+  if(c.locationId==='team'||competitions.some(comp=>comp.id===c.locationId&&comp.bucket===bucketOf(c.category)))return c;
+  const folder=(p.folders??[]).find(f=>f.id===c.folderId);
+  if(!folder)return {...c,locationId:'team'};
+  const competition=competitions.find(comp=>comp.legacyFolderId===folder.id);
+  return {...c,locationId:competition.id};
+ });
+ return {...p,cards,competitions,teamNames:p.teamNames&&typeof p.teamNames==='object'?p.teamNames:{}};
+}
+try{const saved=localStorage.getItem(key);if(saved)data=readProject(saved)}catch{loadFailed=true;alert('Impossibile leggere i dati locali. Non verranno sovrascritti: importa un backup valido per continuare.')}
+function save(){
+ if(loadFailed){showBackupStatus('Dati locali non leggibili: importa un backup valido prima di salvare.',true);return}
+ if(page==='cards'&&card())card().updatedAt=new Date().toISOString();
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{alert('Salvataggio locale non disponibile. Le modifiche potrebbero andare perse.')}
+}
+function finish(dark){document.documentElement.classList.toggle('dark',dark);el('theme').textContent=dark?'Graphite Dark':'Ceramic Light';el('theme').setAttribute('aria-label','Cambia tema: '+el('theme').textContent)}
+try{finish(localStorage.getItem(key+'-dark')==='1')}catch{finish(false)}
+el('theme').onclick=()=>{const d=!document.documentElement.classList.contains('dark');finish(d);try{localStorage.setItem(key+'-dark',d?'1':'0')}catch{}};
+function showBackupStatus(message,error=false){
+ const status=el('backupStatus');
+ status.textContent=message;
+ status.style.color=error?'var(--danger)':'';
+}
+function validateBackup(text){
+ const parsed=JSON.parse(text);
+ const wrapped=parsed?.app==='acrobatics-studio-backup';
+ if(wrapped&&parsed.version!==1)throw Error('Versione del backup non supportata.');
+ const project=readProject(JSON.stringify(wrapped?parsed.project:parsed));
+ const unique=items=>new Set(items.map(item=>item.id)).size===items.length;
+ if(!unique(project.movements)||!unique(project.cards)||!unique(project.competitions))throw Error('Il backup contiene identificativi duplicati.');
+ if(!project.teamNames||Object.entries(project.teamNames).some(([bucket,name])=>!categoryBuckets.includes(bucket)||typeof name!=='string'))throw Error('I nomi dei team non sono validi.');
+ return project;
+}
+el('exportBackup').onclick=()=>{
+ try{
+  if(loadFailed)throw Error('Dati locali non leggibili.');
+  const backup={app:'acrobatics-studio-backup',version:1,exportedAt:new Date().toISOString(),project:data};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='acrobatics-studio-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  showBackupStatus('Backup JSON esportato. Conservalo in un luogo sicuro.');
+ }catch{showBackupStatus('Impossibile esportare il backup.',true)}
+};
+el('importBackup').onclick=()=>el('backupFile').click();
+el('backupFile').onchange=async event=>{
+ const input=event.target,file=input.files?.[0];
+ if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw Error('File troppo grande (massimo 10 MB).');
+  const next=validateBackup(await file.text());
+  if(!confirm(`Il backup contiene ${next.movements.length} movimenti e ${next.cards.length} coach card. Sostituire tutti i dati presenti su questo dispositivo?`))return;
+  localStorage.setItem(key,JSON.stringify(next));
+  data=next;loadFailed=false;page='cards';selected='';selectedBucket='';creatingCardFor='';creatingCompetition=false;openPaths.clear();
+  render();showBackupStatus('Backup importato. I dati precedenti sono stati sostituiti.');
+ }catch(error){showBackupStatus('Importazione annullata: '+(error.message||'file non valido.'),true)}
+ finally{input.value=''}
+};
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>{
+ navigator.serviceWorker.register('./sw.js').catch(()=>showBackupStatus('Uso offline non disponibile in questo browser.',true));
+});
+const card=()=>data.cards.find(c=>c.id===selected);
+const libraryMove=()=>data.movements.find(m=>m.id===selected);
+const opt=(v,chosen,text=v)=>`<option value="${esc(v)}" ${v===chosen?'selected':''}>${esc(text)}</option>`;
+const code=m=>fields(m.group).map((_,i)=>m.values[i]).filter(Boolean).join(' ');
+const title=m=>m.name||code(m)||'Movimento senza nome';
+function issues(m){
+ const list=incomplete(m), bonus=fields(m.group).map((f,i)=>f[1]==='bonus'?m.values[i]:null).filter(Boolean);
+ const incompatible=Object.entries(m.values).filter(([i,code])=>!allowed(m,+i,code)).map(([i,code])=>`${code} non compatibile con ${m.values[0]} secondo il catalogo`);
+ return [list.length?'Incompleto · '+list.join(', '):'',bonus.length===2&&bonus[0]===bonus[1]?'Bonus duplicato':'',...incompatible,...duplicateAlerts({items:[m]}).map(a=>a.reason)].filter(Boolean);
+}
+function cardDiagnostics(c){
+ const notes=[],counts={A:0,B:0,P:0,C:0},slots=[];
+ const add=(message,error=false)=>notes.push({message,error});
+ c.items.forEach((m,i)=>{
+  if(!m){add('Movimento '+(i+1)+' da compilare');return}
+  slots.push(i+1);counts[m.group]++;
+  issues(m).forEach(s=>add((i+1)+'. '+s,!s.startsWith('Incompleto ·')));
+  const cap=CAPS[c.category==='U12'?'U12 (12U)':c.category]?.[m.group];
+  if(score(m)>cap)add((i+1)+'. DD oltre il limite '+cap.toFixed(3),true);
+ });
+ duplicateAlerts({items:c.items.filter(Boolean)}).filter(a=>a.m!==a.n).forEach(a=>add('Movimenti '+slots[a.n-1]+' e '+slots[a.m-1]+' · '+a.reason.replace(/Element (\d+)/g,(_,n)=>'Movimento '+slots[n-1]),true));
+ if(c.kind==='Acrobatic Routine'){
+  for(const g of c.category==='Youth'?['A','B','P']:groups)if(!counts[g])add('Manca il gruppo '+g);
+  for(const g of groups)if(counts[g]>2)add('Gruppo '+g+': massimo 2 movimenti',true);
+ }
+ return notes;
+}
+const warnings=c=>cardDiagnostics(c).map(note=>note.message);
+function editor(m){
+ return `<div class="grid"><label>Nome movimento<input data-text="name" value="${esc(m.name)}"></label><label>Descrizione<textarea data-text="description">${esc(m.description)}</textarea></label></div><div class="grid">${fields(m.group).map(([label],i)=>`<label>${label}<select data-field="${i}">${opt('',m.values[i],'— Seleziona —')}${optionsFor(m,i).filter(o=>allowed(m,i,o.code)||o.code===m.values[i]).map(o=>opt(o.code,m.values[i],o.code+' · '+o.value.toFixed(3)+(allowed(m,i,o.code)?'':' · incompatibile'))).join('')}</select></label>`).join('')}</div><small>Base Mark 0.500 · ${esc(code(m))}</small>`;
+}
+function library(){
+ const list=data.movements.filter(m=>m.group===page),m=libraryMove();
+ return `<div class="bar"><div><div class="kicker">${groupNames[page]}</div><h2>Gruppo ${page}</h2></div><button class="primary" data-act="newMove">+ Movimento</button></div>${list.map(item=>`<div class="row"><button data-open="${esc(item.id)}" class="${item===m?'active':''}" aria-expanded="${item===m}">${esc(title(item))}</button><span class="dd">DD ${score(item).toFixed(3)}</span></div>${item===m?`<section class="box"><h3>Composizione del movimento</h3>${editor(item)}<p class="warning">${issues(item).map(esc).join(' · ')}</p><button data-act="deleteMove">Elimina movimento</button></section>`:''}`).join('')||'<p class="hint">Aggiungi il primo movimento del gruppo.</p>'}`;
+}
+function cardView(c){
+ const notes=cardDiagnostics(c);
+ const locations=data.competitions.filter(comp=>comp.bucket===bucketOf(c.category));
+ return `<div class="grid card-view-meta"><label>Nome coach card<input data-card-name value="${esc(c.name)}"></label><label>Percorso<select id="cardLocation">${opt('team',c.locationId||'team',data.teamNames[bucketOf(c.category)]||'Mio Team')}${locations.map(comp=>opt(comp.id,c.locationId,comp.name)).join('')}</select></label></div><div class="seq">${c.items.map((m,i)=>`<details class="slot" data-slot="${i}"><summary>${i+1}. ${m?'ACRO-'+m.group+' · '+esc(title(m)):'Movimento da inserire'} <span class="dd">${m?score(m).toFixed(3):'—'}</span></summary>${m?editor(m):`<label>Gruppo<select data-group>${groups.map(g=>opt(g,'A','Gruppo '+g)).join('')}</select></label>`}<div class="tools">${m?`<button data-act="clear">Svuota posizione</button><button data-act="up" ${i===0?'disabled':''}>↑ Sposta prima</button><button data-act="down" ${i===c.items.length-1?'disabled':''}>↓ Sposta dopo</button>`:`<button data-act="fresh">Crea da zero</button>`}<button data-act="import" ${data.movements.length?'':'disabled'}>Importa da archivio</button></div></details>`).join('')}</div><div class="warning">${notes.map(note=>`<div class="${note.error?'error-note':''}">${esc(note.message)}</div>`).join('')}</div><div class="tools"><button data-act="print">Stampa coach card</button><button class="danger" data-act="deleteCard">Elimina coach card</button></div>`;
+}
+function renderCardEntry(c){
+ const diagnostics=cardDiagnostics(c),error=diagnostics.some(note=>note.error);
+ const state=error?'Errore':diagnostics.length?'Da completare':'Completa';
+ const total=c.items.reduce((sum,m)=>sum+(m?score(m):0),0).toFixed(3);
+ const modified=c.updatedAt?new Date(c.updatedAt).toLocaleDateString('it-IT'):'—';
+ return `<div class="card-entry-block ${error?'has-error':''}"><div class="row card-entry"><button data-open="${esc(c.id)}" aria-expanded="${selected===c.id}">${esc(c.name)}</button><small class="card-kind">${esc(c.category)} · ${esc(c.kind)}</small><small class="card-status">${state}</small><span class="dd">DD ${total}</span><small class="card-date" title="Ultima modifica">${modified}</small></div>${selected===c.id?`<div class="card-expanded">${cardView(c)}</div>`:''}</div>`;
+}
+function renderCardCreation(path){
+ if(creatingCardFor!==path)return '';
+ const categories=selectedBucket==='Junior/Senior'?['Junior','Senior']:[selectedBucket];
+ return `<section class="box"><h3>Nuova coach card</h3><div class="grid"><label>Categoria<select id="cat">${categories.map(c=>opt(c,category)).join('')}</select></label><label>Routine<select id="kind">${Object.keys(formats[category]).map(k=>opt(k,'')).join('')}</select></label></div><div class="tools"><button class="primary" data-act="newCard">Crea</button><button data-act="cancelCreate">Annulla</button></div></section>`;
+}
+function renderPathCards(path){
+ const cards=data.cards.filter(c=>bucketOf(c.category)===selectedBucket&&(c.locationId||'team')===path);
+ return cards.length?cards.map(renderCardEntry).join(''):'<p class="path-empty">Nessuna coach card in questo percorso.</p>';
+}
+function cards(){
+ const choices=`<div class="category-choices" role="group" aria-label="Categorie coach card">${categoryBuckets.map(bucket=>`<button data-act="chooseBucket" data-bucket="${esc(bucket)}" class="${selectedBucket===bucket?'active':''}" aria-pressed="${selectedBucket===bucket}">${esc(bucket)}</button>`).join('')}</div>`;
+ if(!selectedBucket)return `<h2>Coach card</h2>${choices}<p class="hint">Scegli una categoria per vedere il tuo team e le competizioni.</p>`;
+ const teamKey=`team:${selectedBucket}`,competitionsKey=`competitions:${selectedBucket}`;
+ const teamName=data.teamNames[selectedBucket]||'Mio Team';
+ const team=`<section class="workspace-path"><button class="path-heading" data-act="togglePath" data-path="${esc(teamKey)}" aria-expanded="${openPaths.has(teamKey)}">${openPaths.has(teamKey)?'▾':'▸'} ${esc(teamName)} <span>${data.cards.filter(c=>bucketOf(c.category)===selectedBucket&&(c.locationId||'team')==='team').length}</span></button>${openPaths.has(teamKey)?`<div class="path-body"><label class="path-name">Nome del team<input id="teamName" value="${esc(teamName)}"></label><div class="path-actions"><button class="primary" data-act="showCreate" data-path="team">+ Coach card</button></div>${renderCardCreation('team')}${renderPathCards('team')}</div>`:''}</section>`;
+ const competitions=data.competitions.filter(comp=>comp.bucket===selectedBucket);
+ const competitionList=competitions.map(comp=>{const path=`competition:${comp.id}`;return `<div class="competition-item"><div class="bar"><button class="path-heading" data-act="togglePath" data-path="${esc(path)}" aria-expanded="${openPaths.has(path)}">${openPaths.has(path)?'▾':'▸'} ${esc(comp.name)} <span>${data.cards.filter(c=>c.locationId===comp.id).length}</span></button></div>${openPaths.has(path)?`<div class="path-body"><div class="tools"><button data-act="renameCompetition" data-competition="${esc(comp.id)}">Rinomina</button><button data-act="deleteCompetition" data-competition="${esc(comp.id)}">Elimina competizione</button><button class="primary" data-act="showCreate" data-path="${esc(comp.id)}">+ Coach card</button></div>${renderCardCreation(comp.id)}${renderPathCards(comp.id)}</div>`:''}</div>`}).join('');
+ const competitionSection=`<section class="workspace-path"><button class="path-heading" data-act="togglePath" data-path="${esc(competitionsKey)}" aria-expanded="${openPaths.has(competitionsKey)}">${openPaths.has(competitionsKey)?'▾':'▸'} Competizioni <span>${competitions.length}</span></button>${openPaths.has(competitionsKey)?`<div class="path-body"><div class="path-actions"><button class="primary" data-act="showCompetition">+ Competizione</button></div>${creatingCompetition?`<div class="folder-form"><label>Nome competizione<input id="competitionName" placeholder="Es. Campionati regionali"></label><button data-act="newCompetition">Crea</button><button data-act="cancelCompetition">Annulla</button></div>`:''}${competitionList||'<p class="path-empty">Nessuna competizione creata.</p>'}</div>`:''}</section>`;
+ return `<h2>Coach card</h2>${choices}<div class="kicker">${esc(selectedBucket)}</div>${team}${competitionSection}`;
+}
+function render(open=[]){
+ el('nav').innerHTML=[...groups,'cards'].map(g=>`<button data-page="${g}" class="${g===page?'active':''}" ${g===page?'aria-current="page"':''}>${g==='cards'?'Coach card':'Gruppo '+g}</button>`).join('');
+ el('main').innerHTML=page==='cards'?cards():library();
+ document.querySelectorAll('[data-slot]').forEach(d=>d.open=open.includes(+d.dataset.slot));
+}
+const opened=()=>[...document.querySelectorAll('[data-slot][open]')].map(d=>+d.dataset.slot);
+function target(node){const slot=node.closest('[data-slot]');return slot?card().items[+slot.dataset.slot]:libraryMove()}
+el('nav').onclick=e=>{if(e.target.dataset.page){page=e.target.dataset.page;selected='';creatingCardFor='';if(page==='cards')selectedBucket='';render()}};
+el('main').oninput=e=>{
+ const t=e.target;
+ if(t.hasAttribute('data-text')){target(t)[t.dataset.text]=t.value;save()}
+};
+el('main').onchange=e=>{
+ const t=e.target;
+ if(t.id==='cat'){category=t.value;render();return}
+ if(t.id==='teamName'){
+  data.teamNames[selectedBucket]=t.value.trim()||'Mio Team';
+  save();render();return;
+ }
+ if(t.hasAttribute('data-card-name')){
+  const name=t.value.trim();
+  if(!name||data.cards.some(other=>other.id!==card().id&&other.name.trim().toLocaleLowerCase()===name.toLocaleLowerCase())){
+   alert('Scegli un nome diverso per questa coach card.');
+   t.value=card().name;
+   return;
+  }
+  card().name=name;
+  t.value=name;
+  save();render(opened());
+  return;
+ }
+ if(t.id==='cardLocation'){card().locationId=t.value;save();selected='';render();return}
+ if(t.hasAttribute('data-field')){
+  const m=target(t),i=+t.dataset.field;
+  if(t.value)m.values[i]=t.value;else delete m.values[i];
+  for(const k of Object.keys(m.values))if(!allowed(m,+k,m.values[k]))delete m.values[k];
+  save();render(opened())
+ }
+ if(t.dataset.text==='name'){
+  const m=target(t),slot=t.closest('[data-slot]');
+  if(slot)slot.querySelector('summary').firstChild.textContent=(+slot.dataset.slot+1)+'. ACRO-'+m.group+' · '+title(m)+' ';
+  else for(const b of document.querySelectorAll('[data-open]'))if(b.dataset.open===m.id)b.textContent=title(m);
+ }
+};
+el('main').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.open){selected=selected===b.dataset.open?'':b.dataset.open;render();return}
+ const c=card(),slot=b.closest('[data-slot]'),i=Number(slot?.dataset.slot),open=opened();
+ switch(b.dataset.act){
+ case 'newMove':{const m=move(page);data.movements.push(m);selected=m.id;break}
+ case 'deleteMove':if(!confirm('Eliminare il movimento dall’archivio?'))return;data.movements=data.movements.filter(m=>m.id!==selected);selected='';break;
+ case 'chooseBucket':selectedBucket=selectedBucket===b.dataset.bucket?'':b.dataset.bucket;category=selectedBucket==='Junior/Senior'?'Junior':selectedBucket;selected='';creatingCardFor='';creatingCompetition=false;render();return;
+ case 'togglePath':openPaths.has(b.dataset.path)?openPaths.delete(b.dataset.path):openPaths.add(b.dataset.path);selected='';creatingCardFor='';render();return;
+ case 'showCreate':creatingCardFor=b.dataset.path;selected='';render();return;
+ case 'cancelCreate':creatingCardFor='';render();return;
+ case 'newCard':{
+  category=el('cat').value;const kind=el('kind').value;
+  let n=1,name=kind;
+  while(data.cards.some(existing=>existing.name.trim().toLocaleLowerCase()===name.toLocaleLowerCase()))name=kind+' '+(++n);
+  const created={id:uid(),category,kind,name,locationId:creatingCardFor,items:Array(formats[category][kind]).fill(null),updatedAt:new Date().toISOString()};
+  data.cards.push(created);selected=created.id;creatingCardFor='';break;
+ }
+ case 'showCompetition':creatingCompetition=true;render();el('competitionName')?.focus();return;
+ case 'cancelCompetition':creatingCompetition=false;render();return;
+ case 'newCompetition':{
+  const name=el('competitionName').value.trim();
+  if(!name){alert('Inserisci il nome della competizione.');return}
+  if(data.competitions.some(comp=>comp.bucket===selectedBucket&&comp.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Esiste già una competizione con questo nome nella categoria.');return}
+  const competition={id:uid(),bucket:selectedBucket,name};
+  data.competitions.push(competition);openPaths.add(`competition:${competition.id}`);creatingCompetition=false;break;
+ }
+ case 'renameCompetition':{
+  const competition=data.competitions.find(comp=>comp.id===b.dataset.competition);
+  const name=prompt('Nome della competizione',competition.name)?.trim();
+  if(name===undefined)return;
+  if(!name||data.competitions.some(comp=>comp.id!==competition.id&&comp.bucket===competition.bucket&&comp.name.toLocaleLowerCase()===name.toLocaleLowerCase())){alert('Scegli un nome diverso per questa competizione.');return}
+  competition.name=name;break;
+ }
+ case 'deleteCompetition':{
+  const competition=data.competitions.find(comp=>comp.id===b.dataset.competition);
+  if(!confirm(`Eliminare la competizione "${competition.name}"? Le coach card passeranno a Mio Team.`))return;
+  for(const item of data.cards)if(item.locationId===competition.id)item.locationId='team';
+  data.competitions=data.competitions.filter(comp=>comp.id!==competition.id);
+  openPaths.delete(`competition:${competition.id}`);selected='';break;
+ }
+ case 'deleteCard':{
+  if(!c||!confirm(`Eliminare definitivamente la coach card "${c.name}"?`))return;
+  data.cards=data.cards.filter(item=>item.id!==c.id);
+  selected='';break;
+ }
+ case 'fresh':c.items[i]=move(slot.querySelector('[data-group]').value);break;
+ case 'clear':if(!confirm('Svuotare questa posizione?'))return;c.items[i]=null;break;
+ case 'up':case 'down':{const j=i+(b.dataset.act==='up'?-1:1);[c.items[i],c.items[j]]=[c.items[j],c.items[i]];save();render([j]);return}
+ case 'import':importSlot=i;el('choices').innerHTML='<label>Movimento<select id="pick">'+groups.map(g=>{const list=data.movements.filter(m=>m.group===g);return list.length?`<optgroup label="Gruppo ${g}">${list.map(m=>opt(m.id,'',title(m)+' · DD '+score(m).toFixed(3))).join('')}</optgroup>`:''}).join('')+'</select></label>';el('picker').returnValue='';el('picker').showModal();return;
+ case 'print':{const errors=warnings(c);if(errors.length){alert('Coach card incompleta o non valida.\n'+errors.join('\n'));return}el('printSheet').innerHTML=`<h1>${esc(c.name)}</h1><p>${c.category} · ${esc(c.kind)}</p><table><tr><th>#</th><th>Tipo</th><th>Codice totale</th><th>Bonus</th><th>DD</th></tr>${c.items.map((m,j)=>`<tr><td>${j+1}</td><td>ACRO-${m.group}</td><td>${esc(code(m))}</td><td>${esc(fields(m.group).map((f,i)=>f[1]==='bonus'?m.values[i]:'').filter(Boolean).join(' '))}</td><td>${score(m).toFixed(3)}</td></tr>`).join('')}</table><p>DD totale ${c.items.reduce((n,m)=>n+score(m),0).toFixed(3)}</p>`;document.body.classList.add('printing');window.print();return}
+ default:return
+ }
+ save();render(open)
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+el('picker').onclose=()=>{if(el('picker').returnValue!=='import')return;const m=data.movements.find(m=>m.id===el('pick').value);if(!m)return;card().items[importSlot]={...cloneMove(m),id:uid()};save();render([importSlot])};
+render();
+</script></html>
